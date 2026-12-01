@@ -265,7 +265,7 @@ const grupat = [
 ["Despre inervația senzitivă, motorie și vegetativă a mușchiului:",
 "dendritele neuronilor somatosenzitivi din ganglionii spinali ajung la porțiunea ecuatorială a fusului neuromuscular, la corpusculii Vater și la corpusculii tendinoși Golgi",
 "inervația somatică motorie este asigurată de neuroni situați în ganglionii spinali",
-"inervația vegetativă simpatică, pe căi aferente, determină reacții vasomotorii",
+"inervația vegetativă simpatică, pe căi eferente, determină reacții vasomotorii",
 "corpusculii tendinoși Golgi se află în porțiunea contractilă a fusului neuromuscular"],
 ["Despre contractură, febră musculară și forță:",
 "contractura de tip rigiditate cadaverică se instalează la câteva minute după moarte",
