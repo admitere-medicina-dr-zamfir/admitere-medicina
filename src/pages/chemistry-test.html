@@ -218,24 +218,95 @@ import { CHEMISTRY_TEST_1_QUESTIONS }
 import { CHEMISTRY_TEST_2_QUESTIONS } from "../data/chemistry/alcani-test2.js";
 import { CHEMISTRY_TEST_3_QUESTIONS } from "../data/chemistry/alchene-test3.js";
 import { CHEMISTRY_TEST_4_QUESTIONS } from "../data/chemistry/alchine-test4.js";
+
+import {
+    CHEMISTRY_TEST_5_QUESTIONS,
+    CHEMISTRY_TEST_5_INFO
+} from "../data/chemistry/alcadiene-test5.js";
+
 const RESULTS_ENDPOINT = "https://script.google.com/macros/s/AKfycby9v11uD8b-M-kPeOeoAEnvOTu5yajMSmmqOUBAePZMHONgMzGfRAlgV6b3EM9jet5mGg/exec";
 const params = new URLSearchParams(window.location.search);
-const ENABLED_TESTS = ["1", "2", "3", "4"];
+
+const ENABLED_TESTS = ["1", "2", "3", "4", "5"];
+
 const testNumber = params.get("test") || "1";
+
 if (testNumber === "4") {
-  document.getElementById("test4Instructions").style.display = "block";
+    document.getElementById("test4Instructions").style.display = "block";
 }
+
+if (testNumber === "5") {
+    const instructions = document.createElement("div");
+
+    instructions.id = "test5Instructions";
+
+    instructions.style.cssText = `
+        margin-top:16px;
+        padding:16px;
+        background:#f0f7ff;
+        border-left:4px solid #2563eb;
+        border-radius:8px;
+        line-height:1.7;
+    `;
+
+    instructions.innerHTML = `
+        <strong>Instrucțiuni – Testul 5: Alcadiene</strong>
+
+        <p>Durata testului: <strong>60 de minute</strong>.</p>
+
+        <p>Testul conține <strong>40 de întrebări</strong>,
+        fiecare cu cinci variante de răspuns (A–E).</p>
+
+        <p><strong>Întrebările 1–12: complement simplu.</strong><br>
+        Selectați o singură variantă corectă.</p>
+
+        <p><strong>Întrebările 13–40: complement grupat.</strong></p>
+
+        <p>
+            A – afirmațiile 1, 2 și 3 sunt corecte;<br>
+            B – afirmațiile 1 și 3 sunt corecte;<br>
+            C – afirmațiile 2 și 4 sunt corecte;<br>
+            D – numai afirmația 4 este corectă;<br>
+            E – toate afirmațiile sunt corecte sau toate sunt false.
+        </p>
+
+        <p>Completați numele și prenumele înainte de predarea
+        testului. La final, apăsați „Predă testul” pentru
+        corectarea automată și înregistrarea rezultatului.</p>
+
+        <p><strong>Date utile pentru rezolvarea problemelor:</strong></p>
+
+        <p><strong>Mase atomice relative:</strong><br>
+        A(H) = 1; A(C) = 12; A(N) = 14; A(O) = 16;<br>
+        A(S) = 32; A(Cl) = 35,5; A(Br) = 80; A(He) = 4.</p>
+
+        <p><strong>Volumul molar:</strong> 22,4 L/mol (c.n.).<br>
+        Aerul conține 20% O₂ (procente de volum).</p>
+    `;
+
+    document.getElementById("test4Instructions")
+        .insertAdjacentElement("afterend", instructions);
+}
+
 if (!ENABLED_TESTS.includes(testNumber)) {
   window.location.replace("./chemistry.html");
 }
 
+
 const ACTIVE_QUESTIONS =
+  testNumber === "5" ? CHEMISTRY_TEST_5_QUESTIONS :
   testNumber === "4" ? CHEMISTRY_TEST_4_QUESTIONS :
   testNumber === "3" ? CHEMISTRY_TEST_3_QUESTIONS :
   testNumber === "2" ? CHEMISTRY_TEST_2_QUESTIONS :
   CHEMISTRY_TEST_1_QUESTIONS;
 
-  document.getElementById("testTitle").textContent = `Test ${testNumber}`;
+
+  
+document.getElementById("testTitle").textContent =
+    testNumber === "5"
+        ? CHEMISTRY_TEST_5_INFO.title
+        : `Test ${testNumber}`;
+
 const container = document.getElementById("questions");
 const count = document.getElementById("questionCount");
 const submitButton = document.getElementById("submitTest");
@@ -435,7 +506,14 @@ fetch(RESULTS_ENDPOINT, {
     body: JSON.stringify({
         nume: studentName,
         materie: "Chimie organică",
-capitol: testNumber === "4" ? "Alchine" : testNumber === "3" ? "Alchene" : testNumber === "2" ? "Alcani" : "Introducere în studiul chimiei organice",
+
+capitol:
+    testNumber === "5" ? "Alcadiene" :
+    testNumber === "4" ? "Alchine" :
+    testNumber === "3" ? "Alchene" :
+    testNumber === "2" ? "Alcani" :
+    "Introducere în studiul chimiei organice",
+
         test: testNumber,
         scor: corecte,
         total: total,
