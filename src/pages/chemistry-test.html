@@ -224,10 +224,14 @@ import {
     CHEMISTRY_TEST_5_INFO
 } from "../data/chemistry/alcadiene-test5.js";
 
+import { CHEMISTRY_TEST_6_QUESTIONS } from "../data/chemistry/arene-test6.js";
+
 const RESULTS_ENDPOINT = "https://script.google.com/macros/s/AKfycby9v11uD8b-M-kPeOeoAEnvOTu5yajMSmmqOUBAePZMHONgMzGfRAlgV6b3EM9jet5mGg/exec";
 const params = new URLSearchParams(window.location.search);
 
-const ENABLED_TESTS = ["1", "2", "3", "4", "5"];
+
+const ENABLED_TESTS = ["1", "2", "3", "4", "5", "6"];
+
 
 const testNumber = params.get("test") || "1";
 
@@ -235,10 +239,14 @@ if (testNumber === "4") {
     document.getElementById("test4Instructions").style.display = "block";
 }
 
-if (testNumber === "5") {
+
+if (testNumber === "5" || testNumber === "6") {
+
     const instructions = document.createElement("div");
 
-    instructions.id = "test5Instructions";
+    
+instructions.id = `test${testNumber}Instructions`;
+
 
     instructions.style.cssText = `
         margin-top:16px;
@@ -250,7 +258,9 @@ if (testNumber === "5") {
     `;
 
     instructions.innerHTML = `
-        <strong>Instrucțiuni – Testul 5: Alcadiene</strong>
+        
+<strong>Instrucțiuni – Testul ${testNumber}: ${testNumber === "6" ? "Arene" : "Alcadiene"}</strong>
+
 
         <p>Durata testului: <strong>60 de minute</strong>.</p>
 
@@ -293,7 +303,9 @@ if (!ENABLED_TESTS.includes(testNumber)) {
 }
 
 
+
 const ACTIVE_QUESTIONS =
+  testNumber === "6" ? CHEMISTRY_TEST_6_QUESTIONS :
   testNumber === "5" ? CHEMISTRY_TEST_5_QUESTIONS :
   testNumber === "4" ? CHEMISTRY_TEST_4_QUESTIONS :
   testNumber === "3" ? CHEMISTRY_TEST_3_QUESTIONS :
@@ -301,11 +313,16 @@ const ACTIVE_QUESTIONS =
   CHEMISTRY_TEST_1_QUESTIONS;
 
 
+
   
+
 document.getElementById("testTitle").textContent =
-    testNumber === "5"
-        ? CHEMISTRY_TEST_5_INFO.title
-        : `Test ${testNumber}`;
+  testNumber === "6"
+    ? "Testul 6 – Arene"
+    : testNumber === "5"
+      ? CHEMISTRY_TEST_5_INFO.title
+      : `Test ${testNumber}`;
+
 
 const container = document.getElementById("questions");
 const count = document.getElementById("questionCount");
@@ -507,12 +524,15 @@ fetch(RESULTS_ENDPOINT, {
         nume: studentName,
         materie: "Chimie organică",
 
+
 capitol:
-    testNumber === "5" ? "Alcadiene" :
-    testNumber === "4" ? "Alchine" :
-    testNumber === "3" ? "Alchene" :
-    testNumber === "2" ? "Alcani" :
-    "Introducere în studiul chimiei organice",
+  testNumber === "6" ? "Arene" :
+  testNumber === "5" ? "Alcadiene" :
+  testNumber === "4" ? "Alchine" :
+  testNumber === "3" ? "Alchene" :
+  testNumber === "2" ? "Alcani" :
+  "Introducere in studiul chimiei organice",
+
 
         test: testNumber,
         scor: corecte,
