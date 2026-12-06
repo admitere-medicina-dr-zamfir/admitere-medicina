@@ -213,11 +213,13 @@ import { BIOLOGY_TEST_9_QUESTIONS }
 from "../data/biology/aparatul-locomotor-test9.js";
 import { BIOLOGY_TEST_10_QUESTIONS }
 from "../data/biology/aparatul-locomotor-test10.js";
+import { BIOLOGY_TEST_11_QUESTIONS }
+from "../data/biology/aparatul-digestiv-test11.js";
 
 const RESULTS_ENDPOINT = "https://script.google.com/macros/s/AKfycby9v11uD8b-M-kPeOeoAEnvOTu5yajMSmmqOUBAePZMHONgMzGfRAlgV6b3EM9jet5mGg/exec";
 const params = new URLSearchParams(window.location.search);
 
-const ENABLED_TESTS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+const ENABLED_TESTS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
 
 const testNumber = params.get("test") || "1";
 
@@ -226,7 +228,9 @@ if (!ENABLED_TESTS.includes(testNumber)) {
 }
 
 const ACTIVE_QUESTIONS =
-    testNumber === "10"
+    testNumber === "11"
+        ? BIOLOGY_TEST_11_QUESTIONS
+        : testNumber === "10"
         ? BIOLOGY_TEST_10_QUESTIONS
         : testNumber === "9"
         ? BIOLOGY_TEST_9_QUESTIONS
@@ -449,7 +453,9 @@ fetch(RESULTS_ENDPOINT, {
         materie: "Biologie",
 
 
-capitol: ["9", "10"].includes(testNumber)
+capitol: testNumber === "11"
+    ? "Aparatul digestiv"
+    : ["9", "10"].includes(testNumber)
 
   ? "Aparatul locomotor"
   : ["7", "8"].includes(testNumber)
