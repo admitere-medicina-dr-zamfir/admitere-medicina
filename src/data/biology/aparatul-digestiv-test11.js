@@ -25,22 +25,27 @@ const groupedOptions = {
   E: "Toate corecte sau toate false"
 };
 
-function q(n, text, answers, correct) {
-  return createQuestion({
-    id: `bio-aparatul-digestiv-test11-q${String(n).padStart(3, "0")}`,
-    subject: SUBJECTS.BIOLOGY,
-    chapter: "aparatul-digestiv",
-    topic: "test-11",
-    type: QUESTION_TYPES.SINGLE,
-    text: text,
-    options: answers
-      ? Object.fromEntries(answers.map((a, i) => ["ABCDE"[i], a]))
-      : groupedOptions,
-    correctAnswers: [correct],
-    difficulty: DIFFICULTY_LEVELS.HARD,
-    explanation: ""
-  });
+
+function q(n, text, answers, correct, image = null) {
+  return {
+    ...createQuestion({
+      id: `bio-aparatul-digestiv-test11-q${String(n).padStart(3, "0")}`,
+      subject: SUBJECTS.BIOLOGY,
+      chapter: "aparatul-digestiv",
+      topic: "test-11",
+      type: QUESTION_TYPES.SINGLE,
+      text: text,
+      options: answers
+        ? Object.fromEntries(answers.map((a, i) => ["ABCDE"[i], a]))
+        : groupedOptions,
+      correctAnswers: [correct],
+      difficulty: DIFFICULTY_LEVELS.HARD,
+      explanation: ""
+    }),
+    image: image
+  };
 }
+
 
 export const BIOLOGY_TEST_11_QUESTIONS = [
 
@@ -84,13 +89,16 @@ q(5, "Un calcul se blochează la nivelul sfincterului Oddi, în zona în care ca
 "scăderea digestiei și absorbției lipidelor și a vitaminelor liposolubile, cu risc de inflamație pancreatică prin retenția sucului pancreatic"
 ], "E"),
 
-q(6, "Care dintre următoarele succesiuni redă corect, de la exterior spre lumen, straturile peretelui stomacului (inclusiv musculatura – fig. 76)?", [
-"peritoneu – strat circular – strat longitudinal – strat oblic – mucoasă – submucoasă",
-"peritoneu – strat oblic – strat circular – strat longitudinal – submucoasă – mucoasă",
-"peritoneu – strat longitudinal – strat oblic – strat circular – submucoasă – mucoasă",
-"peritoneu – strat longitudinal – strat circular – strat oblic – submucoasă – mucoasă",
-"peritoneu – submucoasă – strat longitudinal – strat circular – strat oblic – mucoasă"
-], "D"),
+
+q(6, "Care dintre următoarele succesiuni redă corect, de la exterior spre lumen, straturile peretelui stomacului (inclusiv musculatura), așa cum se vede în figura de mai jos?", [
+  "peritoneu – strat circular (4) – strat longitudinal (3) – strat oblic (5) – mucoasă (8) – submucoasă (9)",
+  "peritoneu – strat oblic (5) – strat circular (4) – strat longitudinal (3) – submucoasă (9) – mucoasă (8)",
+  "peritoneu – strat longitudinal (3) – strat oblic (5) – strat circular (4) – submucoasă (9) – mucoasă (8)",
+  "peritoneu – strat longitudinal (3) – strat circular (4) – strat oblic (5) – submucoasă (9) – mucoasă (8)",
+  "peritoneu – submucoasă (9) – strat longitudinal (3) – strat circular (4) – strat oblic (5) – mucoasă (8)"
+], "D", "../images/aparatul-digestiv/stomac.png"),
+
+
 
 q(7, "Peritoneul acoperă doar fața anterioară a următoarelor segmente ale intestinului gros:", [
 "cecul și colonul sigmoid",
@@ -242,12 +250,11 @@ q(27, `Deglutiția și legăturile ei cu sistemul nervos și respirator:
 3. timpul bucal este involuntar și nu poate fi controlat
 4. centrul deglutiției inhibă specific centrul respirator bulbar pe durata deglutiției`, null, "D"),
 
-q(28, `Figura 76 (stomacul): cifrele reprezintă 16 – cardia, 17 – esofag, 12 – sfincter piloric, 10 – antru piloric, 5 – mușchi oblic, 13 – duoden:
+  q(28, `În figura de mai jos, cifrele indică: 16 – cardia, 17 – esofag, 12 – sfincter piloric, 10 – antru piloric, 5 – mușchi oblic, 13 – duoden.
 1. cardia (16) este orificiul prin care esofagul (17) se deschide în stomac
 2. sfincterul piloric (12) rezultă dintr-o concentrare de fibre musculare circulare
 3. mușchiul oblic (5) este cel mai profund strat muscular al peretelui gastric
-4. antrul piloric (10) este situat între cardia și fundul stomacului`, null, "A"),
-
+4. antrul piloric (10) este situat între cardia și fundul stomacului`, null, "A", "../images/aparatul-digestiv/stomac.png"),
 q(29, `Stomacul – anatomie și structură:
 1. se proiectează în hipocondrul drept
 2. cardia comunică stomacul cu duodenul
@@ -269,7 +276,13 @@ q(34, "Fazele secreției gastrice:\n1. în faza cefalică, stimularea vagală pr
 
 q(35, "Duodenul și pancreasul:\n1. duodenul este fix, în formă de potcoavă, și conține capul pancreasului\n2. canalul Wirsung este canalul pancreatic accesor\n3. la locul de deschidere al coledocului și al canalului pancreatic principal se află sfincterul Oddi\n4. insulele Langerhans sunt mai numeroase în capul pancreasului", null, "B"),
 
-q(36, "Figura 79 (ficatul și pancreasul): 3 – coada pancreasului, 5 – canale pancreatice, 6 – capul pancreasului, 7 – sfincter Oddi, 8 – duoden, 9 – vezica biliară, 10 – canal cistic:\n1. cifra 5 indică un singur canal pancreatic, cel principal (Wirsung)\n2. cifra 7 indică sfincterul Oddi, de la deschiderea în duoden a canalului coledoc și a celui pancreatic principal\n3. vezica biliară (9) comunică direct cu duodenul prin canalul cistic (10)\n4. capul pancreasului (6) este înconjurat de duoden (8)", null, "C"),
+
+  q(36, `În figura de mai jos, cifrele indică: 3 – coada pancreasului, 5 – canale pancreatice, 6 – capul pancreasului, 7 – sfincter Oddi, 8 – duoden, 9 – vezica biliară, 10 – canal cistic.
+1. cifra 5 indică un singur canal pancreatic, cel principal (Wirsung)
+2. cifra 7 indică sfincterul Oddi, de la deschiderea în duoden a canalului coledoc și a celui pancreatic principal
+3. vezica biliară (9) comunică direct cu duodenul prin canalul cistic (10)
+4. capul pancreasului (6) este înconjurat de duoden (8)`, null, "C", "../images/aparatul-digestiv/pancreas.png"),
+
 
 q(37, "Sucul pancreatic – enzime:\n1. amilaza pancreatică este secretată sub formă de proenzimă\n2. tripsinogenul este activat de chimotripsină\n3. lipazele pancreatice sunt secretate inactiv și se activează în duoden\n4. inhibitorul tripsinei este secretat de aceleași celule și odată cu proenzimele și protejează pancreasul de autodigestie", null, "D"),
 
@@ -289,13 +302,23 @@ q(44, "Secreția biliară:\n1. acizii biliari sunt sintetizați în hepatocite d
 
 q(45, "Evacuarea bilei:\n1. stimularea simpatică produce contracția veziculei biliare și relaxarea sfincterului Oddi\n2. stimularea vagală produce contracția musculaturii veziculare și relaxarea sfincterului Oddi\n3. colecistokinina este eliberată de celulele mucoasei gastrice\n4. colecistokinina este eliberată de mucoasa duodenală, ca răspuns, în principal, la prezența în duoden a produșilor digestiei lipidelor", null, "C"),
 
-q(46, "Digestia și absorbția lipidelor (fig. 86):\n1. prima etapă este hidroliza trigliceridelor până la acizi grași și monogliceride\n2. lipidele se absorb prin transport activ Na-dependent\n3. chilomicronii trec direct în capilarul sangvin al vilozității\n4. trigliceridele, fosfolipidele și colesterolul se combină în enterocit cu proteine, formând chilomicroni, care trec în chiliferul central", null, "D"),
 
+  q(46, `Digestia și absorbția lipidelor, conform figurii de mai jos:
+1. prima etapă este hidroliza trigliceridelor (2) sub acțiunea lipazei (7), până la acizi grași liberi (9) și monogliceride (8)
+2. miceliile mixte (10), formate din acizi grași liberi (9) și monogliceride (8), nu conțin săruri biliare
+3. chilomicronii trec direct în capilarul sangvin al vilozității
+4. trigliceridele, fosfolipidele și colesterolul se combină în enterocit cu proteine, formând chilomicroni, care trec în chiliferul central`, null, "D", "../images/aparatul-digestiv/digestia-lipidelor.png"),
 q(47, "Intestinul subțire – motilitate:\n1. jejuno-ileonul descrie 14–16 anse și este legat de peretele posterior al abdomenului prin mezenter\n2. contracțiile de amestec fragmentează chimul de 8–12 ori pe secundă\n3. timpul de trecere a chimului de la pilor până la valva ileocecală este de 3–5 ore\n4. undele peristaltice se deplasează mai rapid în intestinul terminal decât în cel proximal", null, "B"),
 
 q(48, "Absorbția intestinală:\n1. aminoacizii și monozaharidele ajung la ficat prin vena portă, iar lipidele trec în circulația limfatică\n2. fierul se absoarbe în jejun și ileon; Fe²⁺ se absoarbe mai ușor decât Fe³⁺, iar vitamina C favorizează absorbția\n3. calciul se absoarbe cu ajutorul unui transportor legat de membrana celulară și activat de vitamina D\n4. apa se absoarbe pasiv, izoosmotic, ca urmare a gradientului osmotic creat de absorbția electroliților și a substanțelor nutritive", null, "E"),
 
-q(49, "Figura 78 (intestinul gros): 6 – valvula ileocecală, 8 – tenii, 9 – haustre, 10 – apendice epiploice, 12 – apendice vermiform, 13 – cec:\n1. cifra 8 indică benzi musculare longitudinale (tenii)\n2. cifra 9 indică saci formați prin proiectarea în afară a zonelor nestimulate ale peretelui colic (haustre)\n3. cifra 10 indică apendicele epiploice, formațiuni adipoase\n4. cifra 6 indică valvula care separă colonul transvers de cec", null, "A"),
+
+  q(49, `În figura de mai jos, cifrele indică: 6 – valvula ileocecală, 8 – tenii, 9 – haustre, 10 – apendice epiploice, 12 – apendice vermiform, 13 – cec.
+1. cifra 8 indică benzi musculare longitudinale (tenii)
+2. cifra 9 indică saci formați prin proiectarea în afară a zonelor nestimulate ale peretelui colic (haustre)
+3. cifra 10 indică apendicele epiploice, formațiuni adipoase
+4. cifra 6 indică valvula care separă colonul transvers de cec`, null, "A", "../images/aparatul-digestiv/intestin-gros.png"),
+
 
 q(50, "Intestinul gros – anatomie:\n1. cecul ocupă fosa iliacă stângă\n2. orificiul apendiculo-cecal se află deasupra orificiului ileo-cecal\n3. flexura colică stângă se află în dreptul ficatului\n4. calibrul intestinului gros crește de la cec spre anus", null, "E"),
 
