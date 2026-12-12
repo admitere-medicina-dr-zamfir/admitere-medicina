@@ -225,12 +225,13 @@ import {
 } from "../data/chemistry/alcadiene-test5.js";
 
 import { CHEMISTRY_TEST_6_QUESTIONS } from "../data/chemistry/arene-test6.js";
+import { CHEMISTRY_TEST_7_QUESTIONS } from "../data/chemistry/alcooli-test7.js";
 
 const RESULTS_ENDPOINT = "https://script.google.com/macros/s/AKfycby9v11uD8b-M-kPeOeoAEnvOTu5yajMSmmqOUBAePZMHONgMzGfRAlgV6b3EM9jet5mGg/exec";
 const params = new URLSearchParams(window.location.search);
 
 
-const ENABLED_TESTS = ["1", "2", "3", "4", "5", "6"];
+const ENABLED_TESTS = ["1", "2", "3", "4", "5", "6", "7"];
 
 
 const testNumber = params.get("test") || "1";
@@ -240,7 +241,7 @@ if (testNumber === "4") {
 }
 
 
-if (testNumber === "5" || testNumber === "6") {
+if (testNumber === "5" || testNumber === "6" || testNumber === "7") {
 
     const instructions = document.createElement("div");
 
@@ -259,7 +260,7 @@ instructions.id = `test${testNumber}Instructions`;
 
     instructions.innerHTML = `
         
-<strong>Instrucțiuni – Testul ${testNumber}: ${testNumber === "6" ? "Arene" : "Alcadiene"}</strong>
+<strong>Instrucțiuni – Testul ${testNumber}: ${testNumber === "7" ? "Alcooli" : testNumber === "6" ? "Arene" : "Alcadiene"}</strong>
 
 
         <p>Durata testului: <strong>60 de minute</strong>.</p>
@@ -287,8 +288,8 @@ instructions.id = `test${testNumber}Instructions`;
         <p><strong>Date utile pentru rezolvarea problemelor:</strong></p>
 
         <p><strong>Mase atomice relative:</strong><br>
-        A(H) = 1; A(C) = 12; A(N) = 14; A(O) = 16;<br>
-        A(S) = 32; A(Cl) = 35,5; A(Br) = 80; A(He) = 4.</p>
+A(H) = 1; A(C) = 12; A(N) = 14; A(O) = 16;<br>
+A(Na) = 23; A(Mg) = 24; A(Al) = 27; A(S) = 32; A(Cl) = 35,5; A(K) = 39; A(Ca) = 40; A(Br) = 80; A(He) = 4.</p>
 
         <p><strong>Volumul molar:</strong> 22,4 L/mol (c.n.).<br>
         Aerul conține 20% O₂ (procente de volum).</p>
@@ -305,6 +306,7 @@ if (!ENABLED_TESTS.includes(testNumber)) {
 
 
 const ACTIVE_QUESTIONS =
+  testNumber === "7" ? CHEMISTRY_TEST_7_QUESTIONS :
   testNumber === "6" ? CHEMISTRY_TEST_6_QUESTIONS :
   testNumber === "5" ? CHEMISTRY_TEST_5_QUESTIONS :
   testNumber === "4" ? CHEMISTRY_TEST_4_QUESTIONS :
@@ -317,11 +319,13 @@ const ACTIVE_QUESTIONS =
   
 
 document.getElementById("testTitle").textContent =
-  testNumber === "6"
-    ? "Testul 6 – Arene"
-    : testNumber === "5"
-      ? CHEMISTRY_TEST_5_INFO.title
-      : `Test ${testNumber}`;
+  testNumber === "7"
+    ? "Testul 7 – Alcooli"
+    : testNumber === "6"
+      ? "Testul 6 – Arene"
+      : testNumber === "5"
+        ? CHEMISTRY_TEST_5_INFO.title
+        : `Test ${testNumber}`;
 
 
 const container = document.getElementById("questions");
@@ -526,6 +530,7 @@ fetch(RESULTS_ENDPOINT, {
 
 
 capitol:
+  testNumber === "7" ? "Alcooli" :
   testNumber === "6" ? "Arene" :
   testNumber === "5" ? "Alcadiene" :
   testNumber === "4" ? "Alchine" :
